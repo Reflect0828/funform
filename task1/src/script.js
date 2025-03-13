@@ -142,4 +142,32 @@ function resetForm() {
   outputTextarea.value = "";
 }
 
-// render functionality
+// render function
+function render() {
+  updateSelectAllCheckbox();
+
+  if (!isValidFullName(fullNameInput.value)) {
+    outputTextarea.value = "Please input a valid full name";
+    return;
+  }
+
+  if (!isValidStudentId(studentIdInput.value)) {
+    outputTextarea.value = "Please input a valid student ID";
+    return;
+  }
+
+  if (!isValidGraduationDate(graduationDateInput.value)) {
+    outputTextarea.value = "Please input a valid graduation date";
+    return;
+  }
+
+  const graduationStatus = getGraduationStatus(graduationDateInput.value);
+
+  const fullName = fullNameInput.value;
+  const studentId = studentIdInput.value;
+  const major = majorSelect.value;
+  const majorVerb = getMajorVerb(graduationStatus.tense);
+  const favLanguagesText = getFavLanguagesText();
+
+  outputTextarea.value = `My name is ${fullName} (${studentId}), and I ${graduationStatus.verb} ${graduationStatus.timePhrase}. I ${majorVerb} in ${major}, and ${favLanguagesText}.`;
+}
