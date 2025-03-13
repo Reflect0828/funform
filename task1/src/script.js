@@ -24,3 +24,28 @@ selectAllCheckbox.addEventListener('change', handleSelectAll);
 
 // Add event listener for reset button
 resetButton.addEventListener('click', resetForm);
+
+// Function to validate full name
+function isValidFullName(name) {
+  return name && name.length >= 3 && name.length <= 50;
+}
+
+// Function to validate student ID
+function isValidStudentId(id) {
+  return /^z[0-9]{7}$/.test(id);
+}
+
+// Function to validate graduation date
+function isValidGraduationDate(date) {
+  if (!/^[0-9]{2}\/[0-9]{2}\/[0-9]{4}$/.test(date)) {
+    return false;
+  }
+
+  const [day, month, year] = date.split('/').map(Number);
+  const parsedDate = new Date(year, month - 1, day);
+  
+  return !isNaN(parsedDate.getTime()) &&
+    parsedDate.getDate() === day &&
+    parsedDate.getMonth() === month - 1 &&
+    parsedDate.getFullYear() === year;
+}
