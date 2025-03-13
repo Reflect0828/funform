@@ -89,3 +89,42 @@ function getGraduationStatus(graduationDate) {
 function getMajorVerb(graduationTense) {
   return graduationTense === "past" ? "majored" : "major";
 }
+
+// Function to get the favorite programming languages text
+function getFavLanguagesText() {
+  const selectedLanguages = [];
+
+  if (typescriptCheckbox.checked) selectedLanguages.push("TypeScript");
+  if (pythonCheckbox.checked) selectedLanguages.push("Python");
+  if (cppCheckbox.checked) selectedLanguages.push("C++");
+
+  if (selectedLanguages.length === 0) {
+    return "I have no favourite programming language";
+  } else if (selectedLanguages.length === 1) {
+    return `my favourite programming language is ${selectedLanguages[0]}`;
+  } else {
+    const lastLang = selectedLanguages.pop();
+    return `my favourite programming languages are ${selectedLanguages.join(
+      ", "
+    )}, and ${lastLang}`;
+  }
+}
+
+// Function to handle the "Select All" checkbox
+function handleSelectAll() {
+  typescriptCheckbox.checked = selectAllCheckbox.checked;
+  pythonCheckbox.checked = selectAllCheckbox.checked;
+  cppCheckbox.checked = selectAllCheckbox.checked;
+  render();
+}
+
+// Function to check if all programming languages are selected
+function updateSelectAllCheckbox() {
+  selectAllCheckbox.checked =
+    typescriptCheckbox.checked && pythonCheckbox.checked && cppCheckbox.checked;
+}
+
+// Add event listeners to update the "Select All" checkbox
+typescriptCheckbox.addEventListener("change", updateSelectAllCheckbox);
+pythonCheckbox.addEventListener("change", updateSelectAllCheckbox);
+cppCheckbox.addEventListener("change", updateSelectAllCheckbox);
