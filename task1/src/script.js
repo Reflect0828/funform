@@ -128,3 +128,18 @@ function updateSelectAllCheckbox() {
 typescriptCheckbox.addEventListener("change", updateSelectAllCheckbox);
 pythonCheckbox.addEventListener("change", updateSelectAllCheckbox);
 cppCheckbox.addEventListener("change", updateSelectAllCheckbox);
+
+// Function to reset the form
+function resetForm() {
+  fullNameInput.value = "";
+  studentIdInput.value = "";
+  graduationDateInput.value = "";
+  majorSelect.value = "Computer Science";
+  selectAllCheckbox.checked = false;
+  typescriptCheckbox.checked = false;
+  pythonCheckbox.checked = false;
+  cppCheckbox.checked = false;
+  outputTextarea.value = "";
+}
+
+// render functionality
